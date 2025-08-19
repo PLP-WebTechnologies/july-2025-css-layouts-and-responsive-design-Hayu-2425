@@ -1,0 +1,149 @@
+/* Base styles and variables */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --font-family: Arial, sans-serif;
+    --max-width: 1200px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    color: #333;
+}
+
+header,
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* Navigation: Flexbox for horizontal alignment */
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: var(--secondary-color);
+}
+
+nav ul li {
+    margin: 0 1rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 0;
+    display: block;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Main layout: CSS Grid */
+main {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    /* Main content and sidebar */
+    gap: 2rem;
+    max-width: var(--max-width);
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Content styling */
+.content {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+/* Cards inside content: Flexbox for layout */
+.cards {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    flex: 1 1 150px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar styling */
+.sidebar {
+    background: #eee;
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+/* Footer */
+footer {
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+
+/* Mobile: single column */
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul li {
+        margin: 0.5rem 0;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        margin: 1rem;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+}
+
+/* Tablet: two columns, sidebar below main */
+@media (min-width: 601px) and (max-width: 900px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        margin-top: 2rem;
+    }
+}
+
+/* Desktop: two columns side by side */
+@media (min-width: 901px) {
+    main {
+        grid-template-columns: 3fr 1fr;
+    }
+
+    nav ul {
+        flex-direction: row;
+    }
+
+    .cards {
+        flex-wrap: nowrap;
+    }
+}
